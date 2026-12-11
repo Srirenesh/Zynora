@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root,
+html.dark {
+  --zynora-bg: #000000;
+  --zynora-nav-bg: rgba(0, 0, 0, 0.94);
+  --zynora-surface: #030906;
+  --zynora-surface-elevated: #05100A;
+  --zynora-inset: #000000;
+  --zynora-inset-soft: rgba(0, 0, 0, 0.7);
+  --zynora-neon: #39FF88;
+  --zynora-green: #22C55E;
+  --zynora-btn-bg: #39FF88;
+  --zynora-btn-hover: #4DFF98;
+  --zynora-btn-text: #000000;
+  --zynora-border: #245C42;
+  --zynora-border-soft: rgba(36, 92, 66, 0.6);
+  --zynora-border-bright: #39FF88;
+  --zynora-text: #F1FFF5;
+  --zynora-text-secondary: #A5B5AA;
+  --zynora-text-muted: #779486;
+  --zynora-grid-line: rgba(36, 92, 66, 0.16);
+  --zynora-glow-soft: rgba(57, 255, 136, 0.08);
+  --zynora-glow-hover: rgba(57, 255, 136, 0.14);
+  --zynora-modal-backdrop: rgba(0, 0, 0, 0.85);
+  color-scheme: dark;
+}
+
+html.light {
+  --zynora-bg: #F4FAF6;
+  --zynora-nav-bg: rgba(244, 250, 246, 0.94);
+  --zynora-surface: #FFFFFF;
+  --zynora-surface-elevated: #E6F6EC;
+  --zynora-inset: #EFF7F2;
+  --zynora-inset-soft: rgba(239, 247, 242, 0.9);
+  --zynora-neon: #059669;
+  --zynora-green: #15803D;
+  --zynora-btn-bg: #059669;
+  --zynora-btn-hover: #047857;
+  --zynora-btn-text: #FFFFFF;
+  --zynora-border: #B3DEC6;
+  --zynora-border-soft: rgba(5, 150, 105, 0.22);
+  --zynora-border-bright: #059669;
+  --zynora-text: #061A10;
+  --zynora-text-secondary: #2B4C3B;
+  --zynora-text-muted: #4A6D5B;
+  --zynora-grid-line: rgba(5, 150, 105, 0.08);
+  --zynora-glow-soft: rgba(5, 150, 105, 0.07);
+  --zynora-glow-hover: rgba(5, 150, 105, 0.12);
+  --zynora-modal-backdrop: rgba(6, 26, 16, 0.65);
+  color-scheme: light;
+}
+
+:root {
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--zynora-bg);
+    color: var(--zynora-text);
+    font-family: var(--font-mono);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--zynora-bg);
+    color: var(--zynora-text);
+    min-height: 100vh;
+    overflow-x: clip;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  * {
+    border-color: var(--zynora-border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--zynora-neon);
+    outline-offset: 2px;
+  }
+}
+
+/* Terminal Grid Background */
+.zynora-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--zynora-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--zynora-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes grid-drift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 48px 48px;
+  }
+}
+
+.zynora-grid-animated {
+  animation: grid-drift 28s linear infinite;
+}
+
+@keyframes blink-cursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  animation: blink-cursor 1.05s step-end infinite;
+}
+
+/* Ambient neon glow helpers */
+.zynora-glow-soft {
+  box-shadow: 0 0 28px var(--zynora-glow-soft);
+}
+
+.zynora-glow-hover:hover {
+  box-shadow: 0 0 24px var(--zynora-glow-hover), inset 0 0 18px var(--zynora-glow-soft);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--zynora-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--zynora-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--zynora-neon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .zynora-grid-animated,
+  .terminal-cursor {
+    animation: none !important;
+  }
+}
